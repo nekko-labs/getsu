@@ -156,7 +156,7 @@ Living catalog of capabilities, grouped by area. Marked `[shipped]` / `[in progr
 - **Auto-summarize a month; draft year-in-review** `[shipped]` — summarize the current month from its notes (Month), and draft a warm year-in-review from the year's data (Look back).
 - **Whole-journey reflection** `[shipped]`: reads all past data into three calm lists (highlights, areas of growth, things to work on) on the Reflect surface; offline heuristic by default, Claude on demand.
 - **Suggest goal → monthly breakdowns** `[shipped]` — turn a goal into a few monthly steps (Goals), placeable into the calendar with one tap.
-- **Provider-agnostic, default Claude, offline-first** `[shipped]` — all of the above run offline with built-in heuristics (no key, no network); adding a bring-your-own Claude API key (stored only on-device, never synced/exported) upgrades them to the model. Core `ai.ts` is DOM-free and provider-agnostic; the web layer supplies the Claude provider via the official SDK.
+- **Provider-agnostic, default Claude, offline-first** `[shipped]` — all of the above run offline with built-in heuristics (no key, no network); adding a bring-your-own Claude API key (stored only on-device, never synced/exported) upgrades them to the model. Core `ai.ts` is DOM-free and provider-agnostic; the web layer supplies the Claude provider via the official SDK. A response Claude cuts off (anything but `end_turn`, e.g. `max_tokens` or `refusal`) counts as a failure: the caller falls back to offline instead of showing partial text.
 
 ### Native (later phase)
 - **Expo React Native app** `[planned]` — a *real* RN app sharing `packages/core` + `packages/shared` (not a WebView shell).

@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { type AIProvider, type AICompletionInput, mockProvider } from '@getsu/core';
+import { type AIProvider, type AICompletionInput, claudeText, mockProvider } from '@getsu/core';
 
 // Web AI layer: turns the user's locally-stored, bring-your-own Claude key into
 // a core AIProvider. No key → the offline mock provider (the assistant still
@@ -75,11 +75,8 @@ export function createClaudeProvider(apiKey: string, model = DEFAULT_MODEL): AIP
         messages: [{ role: 'user', content: input.user }],
         ...(effort ? { output_config: { effort: 'low' as const } } : {}),
       });
-      return res.content
-        .filter((b): b is Anthropic.TextBlock => b.type === 'text')
-        .map((b) => b.text)
-        .join('\n')
-        .trim();
+
+      return claudeText(res);
     },
   };
 }
